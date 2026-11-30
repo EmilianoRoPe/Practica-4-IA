@@ -70,6 +70,11 @@ python cnn_lab.py --part baselines --epochs 3 --seed 42 --batch-size 64 --thread
 ```
 
 Genera `outputs/02_baselines_curvas.png` y `outputs/02_baselines.json`.
+Para medir la variación de P2.4, repetir con otra semilla:
+
+```bash
+python cnn_lab.py --part baselines --epochs 3 --seed 123 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs/baselines_seed123
+```
 
 ### Parte 3: ablacion controlada de ancho
 
