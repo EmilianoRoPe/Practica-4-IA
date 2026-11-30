@@ -155,6 +155,13 @@ No ajustar hiperparametros despues de usar el conjunto de prueba.
 
 - CNN base: 105,866 parámetros.
 - MLP: 109,386 parámetros.
+- Variación de exactitud de validación entre las dos semillas de línea base:
+  - MLP: 0.8710 (semilla 42) y 0.8668 (semilla 123), diferencia 0.0042.
+  - CNN: 0.9002 (semilla 42) y 0.8974 (semilla 123), diferencia 0.0028.
+- Estas diferencias describen solo las dos semillas ejecutadas; no son una prueba de significancia estadística.
 - Ablacion ganadora: `32/64`.
 - Exactitud de validacion: 0.9086 con semilla 42 y 0.9088 con semilla 123.
+- Validacion del checkpoint final guardado: 0.9122 (4,561/5,000), en `outputs/04_validation_final.json`. Se evaluo solo validacion; no se repitio la prueba.
 - Exactitud final de prueba: 91.40 %.
+
+Los resultados finales de la ablacion estan en `outputs/seed42/` y `outputs/seed123/`. Los archivos de ablacion que quedaron directamente en la raiz de `outputs/` corresponden a una corrida anterior y no se usan como resultados finales.

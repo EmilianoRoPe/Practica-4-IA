@@ -1,0 +1,12 @@
+{
+  "config": "c1=32, c2=64",
+  "params": 220234,
+  "val_acc": 0.9122,
+  "correct": 4561,
+  "total": 5000,
+  "checkpoint": "outputs/cnn_final.pt",
+  "checkpoint_seed": 42,
+  "checkpoint_epochs": 5,
+  "device": "cuda",
+  "note": "Validation-only evaluation of saved checkpoint; test set was not loaded or evaluated."
+}
