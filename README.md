@@ -84,6 +84,22 @@ Este proyecto usa la familia `width` y compara:
 - `c1=16, c2=32`
 - `c1=32, c2=64`
 
+#### Qué significa esta elección
+
+`width` significa variar el número de filtros convolucionales sin cambiar otros factores
+como el kernel, la presencia de BatchNorm, el dropout, el aumento de datos, las épocas,
+la tasa de aprendizaje o el tamaño de lote.
+
+Cada filtro aprende un patrón local distinto. Al pasar de 8/16 a 16/32 y 32/64, la
+red tiene más canales disponibles para representar bordes, orientaciones, texturas y
+combinaciones espaciales. Desde el punto de vista teórico, esto aumenta la capacidad
+de la CNN y puede mejorar la exactitud si el modelo inicial no tiene suficientes
+representaciones útiles.
+
+Sin embargo, más ancho también aumenta los parámetros, la memoria usada y el número
+de operaciones convolucionales. En esta práctica, el modelo ganador debe justificarse
+con exactitud de validación y no solo con su máxima capacidad teórica.
+
 Ejecutar con dos semillas:
 
 ```bash
@@ -93,6 +109,11 @@ python cnn_lab.py --part ablation --ablation width --epochs 4 --seed 123 --batch
 
 Cada ejecución genera sus propias figuras y JSON dentro de su carpeta, evitando que una semilla borre los resultados de la otra.
 El modelo final usa `c1=32, c2=64`, seleccionado por exactitud de validacion en ambas semillas.
+
+El modelo 32/64 obtuvo exactitud de validación `0.9086` con la semilla 42 y
+`0.9088` con la semilla 123. Fue la mejor variante en ambas ejecuciones, frente a
+`0.9030/0.9010` para 16/32 y `0.8900/0.8898` para 8/16. Su ganancia debe interpretarse
+junto con el aumento de parámetros: pasó de 52,138 parámetros en 8/16 a 220,234 en 32/64.
 
 Prueba corta opcional del bloque de aumento:
 
