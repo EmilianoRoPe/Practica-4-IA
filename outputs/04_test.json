@@ -1,0 +1,11 @@
+{
+  "config": "c1=32, c2=64",
+  "params": 220234,
+  "test_acc": 0.9139999747276306,
+  "seed": 42,
+  "epochs": 5,
+  "batch_size": 64,
+  "lr": 0.001,
+  "threads": 8,
+  "device": "cuda"
+}

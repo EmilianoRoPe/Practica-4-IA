@@ -1,0 +1,12 @@
+.venv/
+venv/
+data/
+__pycache__/
+*.pyc
+
+# Material adicional usado durante el desarrollo
+cnn_lab_scaffold.py
+Práctica4_MLP.pdf
+practica4_cnn_spec.md
+test_gpu.py
+generate_report.py

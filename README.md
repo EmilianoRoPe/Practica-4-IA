@@ -1,0 +1,126 @@
+# Practica 4: Redes Neuronales Convolucionales
+
+Implementacion de una CNN pequena con PyTorch para clasificar Fashion-MNIST.
+
+## Contenido entregado
+
+- `cnn_lab.py`: codigo completo de datos, modelos, entrenamiento, ablacion e interpretacion.
+- `outputs/`: figuras, JSON y pesos del modelo final.
+- `Practica4_CNN_Report.pdf`: reporte PDF con resultados y figuras.
+- `ai_log.md`: bitacora de uso de inteligencia artificial.
+- `reflexion_individual.md`: reflexion individual.
+- `requirements.txt`: dependencias necesarias para ejecutar el proyecto.
+
+## Requisitos
+
+- Python 3.10 o 3.11.
+- 8 GB de RAM como minimo.
+- GPU opcional. El programa usa CUDA o MPS si estan disponibles y, en otro caso, CPU.
+- Conexion a Internet la primera vez para descargar Fashion-MNIST.
+
+## Instalacion desde cero
+
+### Windows
+
+Desde la terminal, dentro de la carpeta del proyecto:
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### macOS o Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+En Windows, si PyTorch no detecta la GPU aunque esta este instalada, puede ser necesario instalar primero el build compatible desde la [pagina oficial de PyTorch](https://pytorch.org/get-started/locally/).
+
+## Verificacion inicial
+
+Datos sintéticos, sin descarga:
+
+```bash
+python cnn_lab.py --part data --fake
+```
+
+Debe mostrar el dispositivo detectado, las dimensiones de los tres conjuntos y crear `outputs/01_muestras.png`.
+
+## Ejecucion real
+
+### Parte 1: datos reales
+
+```bash
+python cnn_lab.py --part data --seed 1 --batch-size 64 --threads 0 --data-dir data --out outputs
+```
+
+Descarga Fashion-MNIST la primera vez y verifica la particion de 55,000 entrenamiento, 5,000 validacion y 10,000 prueba.
+
+### Parte 2: MLP y CNN base
+
+```bash
+python cnn_lab.py --part baselines --epochs 3 --seed 42 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs
+```
+
+Genera `outputs/02_baselines_curvas.png` y `outputs/02_baselines.json`.
+
+### Parte 3: ablacion controlada de ancho
+
+Este proyecto usa la familia `width` y compara:
+
+- `c1=8, c2=16`
+- `c1=16, c2=32`
+- `c1=32, c2=64`
+
+Ejecutar con dos semillas:
+
+```bash
+python cnn_lab.py --part ablation --ablation width --epochs 4 --seed 42 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs
+python cnn_lab.py --part ablation --ablation width --epochs 4 --seed 123 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs
+```
+
+Genera `outputs/03_ablacion_width.png` y `outputs/03_ablacion_width.json`. El modelo final usa `c1=32, c2=64`, seleccionado por exactitud de validacion en ambas semillas.
+
+### Parte 4: evaluacion final
+
+Ejecutar una sola vez al terminar el experimento:
+
+```bash
+python cnn_lab.py --part interpret --epochs 5 --seed 42 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs
+```
+
+Genera:
+
+- `outputs/04_confusion.png`
+- `outputs/04_filtros.png`
+- `outputs/04_mapas_activacion.png`
+- `outputs/04_errores.png`
+- `outputs/04_test.json`
+- `outputs/cnn_final.pt`
+
+No ajustar hiperparametros despues de usar el conjunto de prueba.
+
+## Opciones utiles
+
+- `--subset N`: usa solo las primeras `N` imagenes de entrenamiento. Es para equipos lentos y no debe usarse en la ejecucion final reportada.
+- `--threads N`: fija el numero de hilos CPU.
+- `--batch-size N`: cambia el tamaño de lote.
+- `--seed N`: fija la semilla.
+- `--epochs N`: indica las épocas.
+- `--lr N`: cambia la tasa de aprendizaje.
+- `--data-dir DIR`: carpeta donde se descargan o encuentran los datos.
+- `--out DIR`: carpeta de resultados.
+
+## Resultados obtenidos
+
+- CNN base: 105,866 parámetros.
+- MLP: 109,386 parámetros.
+- Ablacion ganadora: `32/64`.
+- Exactitud de validacion: 0.9080 con semilla 42 y 0.9086 con semilla 123.
+- Exactitud final de prueba: 91.40 %.
