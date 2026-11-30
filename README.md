@@ -82,11 +82,18 @@ Este proyecto usa la familia `width` y compara:
 Ejecutar con dos semillas:
 
 ```bash
-python cnn_lab.py --part ablation --ablation width --epochs 4 --seed 42 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs
-python cnn_lab.py --part ablation --ablation width --epochs 4 --seed 123 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs
+python cnn_lab.py --part ablation --ablation width --epochs 4 --seed 42 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs/seed42
+python cnn_lab.py --part ablation --ablation width --epochs 4 --seed 123 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs/seed123
 ```
 
-Genera `outputs/03_ablacion_width.png` y `outputs/03_ablacion_width.json`. El modelo final usa `c1=32, c2=64`, seleccionado por exactitud de validacion en ambas semillas.
+Cada ejecución genera sus propias figuras y JSON dentro de su carpeta, evitando que una semilla borre los resultados de la otra.
+El modelo final usa `c1=32, c2=64`, seleccionado por exactitud de validacion en ambas semillas.
+
+Prueba corta opcional del bloque de aumento:
+
+```bash
+python cnn_lab.py --part ablation --ablation augment --epochs 1 --seed 42 --subset 2000 --batch-size 64 --threads 0 --lr 0.001 --data-dir data --out outputs/augment_test
+```
 
 ### Parte 4: evaluacion final
 
@@ -123,5 +130,5 @@ No ajustar hiperparametros despues de usar el conjunto de prueba.
 - CNN base: 105,866 parámetros.
 - MLP: 109,386 parámetros.
 - Ablacion ganadora: `32/64`.
-- Exactitud de validacion: 0.9080 con semilla 42 y 0.9086 con semilla 123.
+- Exactitud de validacion: 0.9086 con semilla 42 y 0.9088 con semilla 123.
 - Exactitud final de prueba: 91.40 %.
