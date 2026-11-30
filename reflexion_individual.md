@@ -1,4 +1,4 @@
-# Reflexión
+# Reflexión individual
 
 La IA fue útil para preparar el entorno y diagnosticar el error `UnicodeEncodeError` que apareció al ejecutar el programa en Windows. La solución fue ejecutar Python con UTF-8 y repetir la comprobación. También ayudó a comparar el PDF original con el resumen y a organizar los comandos y archivos. Estas tareas ahorraron tiempo sin sustituir las decisiones experimentales ni la comprobación del código.
 
@@ -8,4 +8,4 @@ Aprendí que una respuesta clara no basta para aceptar una afirmación. Las cifr
 
 El experimento de ancho mostró que 32/64 obtuvo mejor exactitud de validación en ambas semillas, aunque aumentó el número de parámetros. Comprendí que no debe elegirse una configuración por una cifra aislada: es necesario considerar exactitud, costo, brecha train-validación y variación entre semillas.
 
-Esta práctica me enseñó que la IA puede apoyar el diagnóstico técnico y la organización documental, pero no reemplaza el razonamiento ni la responsabilidad individual. Al revisar las preguntas guía, pude relacionar pesos compartidos, campo receptivo y concentración de parámetros con cifras verificadas.
+Esta práctica me enseñó que la IA puede apoyar el diagnóstico técnico y la organización documental, pero no reemplaza el razonamiento ni la responsabilidad individual. Debo explicar cada bloque TODO con mis propias palabras y justificar los resultados de forma oral. Al revisar las preguntas guía, pude relacionar pesos compartidos, campo receptivo y concentración de parámetros con cifras verificadas. Comprendí que reproducir un experimento exige conservar semillas, opciones, carpetas de salida y comandos exactos.
