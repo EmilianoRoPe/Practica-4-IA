@@ -5,6 +5,7 @@ Implementacion de una CNN pequena con PyTorch para clasificar Fashion-MNIST.
 ## Contenido entregado
 
 - `cnn_lab.py`: codigo completo de datos, modelos, entrenamiento, ablacion e interpretacion.
+- `cnn_lab_scaffold.py`: archivo base proporcionado para desarrollar la practica.
 - `outputs/`: figuras, JSON y pesos del modelo final.
 - `Practica4_CNN_Report.pdf`: reporte PDF con resultados y figuras.
 - `ai_log.md`: bitacora de uso de inteligencia artificial.
